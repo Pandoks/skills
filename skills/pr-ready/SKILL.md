@@ -42,8 +42,8 @@ sentence or two. Always apply `test-audit` when tests change and step 4 when a P
    that the repo's fail-fast rule excludes, citing the rule. Confirm the PR description (with a
    terse `change | why | deleted/moved` table) matches the final diff, head is current with base,
    required CI checks and intended path-filtered jobs passed on the current head SHA, zero
-   unresolved threads remain, and no review still requests changes (dismiss a bot's handled review
-   yourself, with a note). Follow the repo's review triggers and wait policy (by default, stop
+   unresolved threads remain, and no review still requests changes (dismiss a bot's change request
+   once fixed, with a note). Follow the repo's review triggers and wait policy (by default, stop
    waiting on missing bots 30 minutes after the last push) and name which reviews missed the head.
 5. **Final verification:** Run repo format/lint/type/test checks on the final revision and verify
    through the user's real entry point (CLI, keybinding, screenshot, curl, reload, allowed deploy).
