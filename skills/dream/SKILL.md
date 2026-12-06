@@ -36,9 +36,9 @@ outputs are PRs and a final report.
    full history); on a first run with no prior `last_run`, export all history. Export normalized
    JSONL per top-level thread under `$RUN/corpus/`: host, project, workspace, provider, timestamps,
    each human message, preceding assistant text with its own provider and model (unknown if not
-   recorded), and inline review anchor, dropping excluded projects (with their aliases and
-   worktrees) and subagent threads at query time. Before sharing, also drop threads whose owner or
-   assistant text or anchors show work on an excluded project, keeping ones that only mention it.
+   recorded), and inline review anchor. During export, drop subagent threads and any thread tied to
+   an excluded project (by project, alias, worktree, title, human or assistant text, or inline
+   anchor showing work on it), keeping threads that only mention it.
 
 ## 2. Cutoffs, open PRs, and manifest
 

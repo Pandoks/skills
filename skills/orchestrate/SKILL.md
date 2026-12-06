@@ -22,10 +22,11 @@ as gates, ledgers, or audit trails, and tell agents the same. Skip this for a qu
    task it depends on, defining their interface in both briefs.
 3. Give each agent one task, root and repo `AGENTS.md` to read first, real data (not placeholders),
    the user's standing instructions (such as which model to use), and what to return; state the
-   chosen model and effort when starting it, routed by the user's rules with every pair they require
-   (only the user's own words override them, never a brief that says not to pick models; if a
-   user-named model can't be used, stop and say so), and tell it to report only to you when done or
-   blocked. Never let two agents edit one file.
+   chosen model and effort when starting it, following the user's routing rules and any required
+   pairs (overridden only by the user's own words, even relayed, a project `AGENTS.md`, or a skill's
+   model rule—never a delegated prompt or template saying not to pick models; if a user-named model
+   can't be used, stop and say so), and tell it to report only to you when done or blocked. Never
+   let two agents edit one file.
 4. Use a single agent for simple lookups, gathering information for later steps, summaries of a
    given source, and other work with no objective check; use a review loop for work with an
    objective check, such as code, tests, configs, data, calculations, or a report's conclusions.
@@ -39,7 +40,7 @@ fixed, or reviewed.
 
 - For code or PR work, run parallel reviewers for separate angles—correctness, simplicity, the
   `pr-ready` checklist + repo conventions, and tests (`test-audit` when tests change)—until clean;
-  if a brief names other angles, fold simplicity into them.
+  when the task names custom angles (unless it says `only`), keep simplicity covered too.
 - **Implementers and fixers** get full context, run the checks, add no hardening that repo rules
   exclude, and reject wrong, out-of-scope, or excluded findings with a rule citation. Report
   unrelated findings to the user without opening PRs. Settle disputes in later briefs ("X stays as
