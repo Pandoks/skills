@@ -14,7 +14,10 @@ description: >-
 3. Keep every open PR and its branch, whoever opened it, unless the user asks for its removal. Leave
    what you did not create untouched; list it under `Needs your call` only if it looks abandoned or
    you cannot tell whose it is.
-4. After a merge, fast-forward the default-branch checkout. For dotfiles and skills, do this on each
-   in-scope machine or update its installed copy. Preserve local edits and rollout holds.
-5. Name any work left for the user (list waiting PRs in merge order), or say the thread can be
-   settled. Then give one short table: `Deleted | Kept (why) | Needs your call`.
+4. After a merge, fast-forward the default checkout. For dotfiles and skills, update each in-scope
+   checkout or installed copy. Reload the affected runtime on each in-scope host and verify the
+   changed behavior live. Preserve local edits and rollout holds.
+5. Give one short table: `Deleted | Kept (why) | Needs your call`. List waiting PRs in merge order.
+   Recheck that merged worktrees and branches due for deletion are gone, local and remote. Keep the
+   thread open for pending work or decisions in the table. Once clear, settle if asked for cleanup
+   or settlement and able to do so. Otherwise say it can be settled.
