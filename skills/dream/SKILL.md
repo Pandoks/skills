@@ -15,10 +15,10 @@ unique directory (`RUN=$(mktemp -d /var/tmp/dream-XXXXXX)`), outputting only PRs
 ## 1. Scope and read-only corpus
 
 1. Defaults when omitted (no upfront questions): `local` host only, no project exclusions, every
-   repo touched by exported sessions plus global instruction/skills repos, and `AGENTS.md` net
+   repo touched by exported sessions plus global instruction/skills repos, and `AGENTS.md`/skill net
    `<= 0` line budgets. Default council (overrides any single-provider rule unless the user names
    others): `claude-opus-5-5` (`effort: xhigh`), `claude-fable-5-2` (`effort: xhigh`),
-   `gpt-6.2-astra` (`reasoningEffort: xhigh`), and `gemini-4-neon` (`thought_level: xhigh`). Never
+   `gpt-6.3-astra` (`reasoningEffort: xhigh`), and `gemini-4-neon` (`thought_level: xhigh`). Never
    substitute models: skip a temporarily unavailable one (e.g., rate limit) that round and retry
    next round; if missing from the harness or misconfigured, stop and say so.
 2. Locate each host's session store (e.g., `~/.t3/userdata/statev2.sqlite` or harness session logs).
@@ -57,7 +57,7 @@ unique directory (`RUN=$(mktemp -d /var/tmp/dream-XXXXXX)`), outputting only PRs
 6. **Round 1 (blind):** Spawn step 1's council at `xhigh` (no cross-reading). Each covers full scope
    (code taste, prompt adherence, verification/CI, workflow/UX—no per-member lenses) with the same
    corpus, cutoffs, open-PR ranges, budgets, and read-only rules, writing quantified drivers, root
-   causes, net-`<=0` diffs, and honest limits to `$RUN/council/r1-<model>.md`.
+   causes, diffs per step 1 (no default CI cap), and honest limits to `$RUN/council/r1-<model>.md`.
 7. **Cross-examination (Round 2+):** Share all prior reports and constraints. Each member red-teams
    peer reports, reproduces key counts/diffs/open-PR merges (`git merge-file`), and votes on
    disputed decisions and 5 paired eval cases. Run more rounds if major splits remain until the
