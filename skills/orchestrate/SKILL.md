@@ -33,13 +33,16 @@ the same. Skip this for quick one-step tasks.
 
 ## Review loop
 
-`implementer → reviewer → fixer → reviewer → …` until one round finds nothing. Use a new agent per
-step, closed when done; fix nothing yourself and freshly review every change. Reuse a finished agent
-only if no new one can start even after waiting, never to review work it made, fixed, or reviewed.
+Review each revision, including fixes, until clean or 3 rounds total per task; parallel reviewers
+count as one round, and no reviewer, commit, fix, approach, or skill (`pr-ready`) resets the count.
+If a real defect stays open after round 3, report `Not ready:` with the evidence. Use a fresh agent
+per step, closed when done; fix nothing yourself and reuse a finished agent only if no fresh agent
+can start after waiting, never to review work that agent made, fixed, or reviewed.
 
-- For code or PR work, run parallel reviewers for separate angles until clean—correctness,
-  simplicity, the `pr-ready` checklist + repo conventions, and tests (`test-audit` when tests
-  change); when the task names custom angles (unless it says `only`), keep simplicity covered too.
+- For code or PR work, run parallel reviewers for separate angles until clean or round
+  3—correctness, simplicity, `pr-ready` + repo rules, and tests (`test-audit` when tests change);
+  keep simplicity even with custom angles unless the task says `only`. Later rounds focus on fixes
+  and regressions without new nits, yet reviewers finding a new wrong result must still report it.
 - **Implementers and fixers** get full context, run checks, add no hardening repo rules exclude, and
   reject wrong, out-of-scope, or excluded findings citing a rule. Report unrelated findings without
   opening PRs. Settle disputes in later briefs ("X stays as is because Y"), not as history.
@@ -50,17 +53,15 @@ only if no new one can start even after waiting, never to review work it made, f
   (group comments, docs length, naming as one item), needless complexity, untested new behavior, or
   unsupported conclusions. They confirm findings themselves where possible and skip ungrounded
   preferences and missing process logs.
-- From round 3 onward, reviewers judge fixes and regressions only; if an issue repeats or round 5
-  still fails, change the approach or stop and report the recurring blocker to the user.
 
 ## Updates and finish
 
 - **Updates:** post short, plain updates as agents report or at user cadence (done, running,
   waiting, ETA). In T3 Code, run visible agents or tasks (not bare background jobs), keep the thread
   title `<task> — <state> (<ETA>)`, and schedule status posts for long waits, deleting them after.
-- **Finish:** wait for every agent, job, CI, deploy, and active bot review to pass with findings
-  handled (per repo triggers and wait policy; default: stop 30 minutes after the last push, naming
-  reviews missing on this head). On failure, stall, or overrun, investigate and have a fresh agent
-  fix in-scope issues. Run `test-audit` (if tests changed), `pr-ready`, and real-entry-point checks
-  on the final combined revision, clean this thread's temp artifacts unasked, and hand off via
-  `pr-ready`.
+- **Finish:** readiness requires every agent, job, CI, deploy, and active bot review to pass with
+  findings handled (per repo triggers and wait policy; default: stop waiting 30 minutes after the
+  last push, naming reviews missing on this head). On failure, stall, overrun, or findings,
+  investigate; fresh agents fix and re-review in-scope issues within the 3-round cap, else hand off
+  `Not ready:`. Run `test-audit` (if tests changed), `pr-ready`, and real-entry-point checks on the
+  final combined revision, clean this thread's temp artifacts unasked, and hand off via `pr-ready`.

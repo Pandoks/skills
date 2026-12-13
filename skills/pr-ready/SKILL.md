@@ -33,11 +33,14 @@ sentence or two. Always apply `test-audit` when tests change and step 4 when a P
    readable (respecting the repo's helper layout), and separate logical blocks with blank lines.
    Instruction files (`AGENTS.md`, `SKILL.md`) stay net `<= 0` lines for rewordings unless the user
    or the repo's Docs rule requires adding an entry (report before → after).
-3. **Review loop:** For a PR, a complex or high-risk change, or ~50+ changed lines, run a fresh
-   multi-angle review (`orchestrate` if installed, else subagents or a cold pass) across
-   correctness, simplicity, this checklist, repo rules, and tests until one round is clean; one
-   already done for this revision counts. Reviewers apply this checklist, write only in their own
-   scratch copies, and never start another review loop. Never invent new nits in late rounds.
+3. **Review loop:** For a PR, a complex or high-risk change, or ~50+ changed lines, reuse a clean
+   multi-angle review of this revision or run one (`orchestrate` if installed, else subagents or a
+   cold pass) across correctness, simplicity, this checklist, repo rules, and tests. Review each fix
+   (including step 4 fixes) until clean or 3 rounds total per task; parallel reviewers count as one
+   round, and no reviewer, commit, fix, approach, or skill (`orchestrate`) resets the count. If a
+   real defect stays open after round 3, report `Not ready:` with evidence. Later rounds focus on
+   fixes and regressions without new nits; still report any new wrong result. Reviewers apply this
+   checklist, write only in their own scratch copies, and never start another review loop.
 4. **Bot findings & PR state (when a PR exists):** Fix real bot findings; dismiss asks for hardening
    that the repo's fail-fast rule excludes, citing the rule. Confirm the PR description (with a
    terse `change | why | deleted/moved` table) matches the final diff, head is current with base,
