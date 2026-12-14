@@ -13,9 +13,9 @@ the same. Skip this for quick one-step tasks.
 
 ## Model routing
 
-- Follow the user's routing rules and any required pairs on every launch, stating model and effort.
-- Override routing or pairs only for the user's own words (even relayed), a project `AGENTS.md`, or
-  a skill's model rule—never for a delegated prompt or template saying not to pick models.
+- Follow the user's routing and cross-family review rules on every launch, stating model and effort.
+- Override routing only for the user's own words (even relayed), a project `AGENTS.md`, or a skill's
+  model rule—never for a delegated prompt or template saying not to pick models.
 - If a user-named model can't be used, stop and say so.
 
 ## Plan
