@@ -17,10 +17,10 @@ unique directory (`RUN=$(mktemp -d /var/tmp/dream-XXXXXX)`), outputting only PRs
 1. Defaults when omitted (no upfront questions): `local` host only, no project exclusions, every
    repo touched by exported sessions plus global instruction/skills repos, and `AGENTS.md`/skill net
    `<= 0` line budgets. Default council (overrides any single-provider rule unless the user names
-   others): `claude-opus-5-5` (`effort: xhigh`), `claude-fable-5-2` (`effort: xhigh`),
-   `gpt-6.3-astra` (`reasoningEffort: xhigh`), and `gemini-4-neon` (`thought_level: xhigh`). Never
-   substitute models: skip a temporarily unavailable one (e.g., rate limit) that round and retry
-   next round; if missing from the harness or misconfigured, stop and say so.
+   others): `gpt-6.3-astra` (`reasoningEffort: xhigh`), `gemini-4-neon` (`thought_level: xhigh`),
+   and `claude-fable-5-2` (`effort: xhigh`). Never substitute models: skip a temporarily unavailable
+   one (e.g., rate limit) that round and retry next round; if missing from the harness or
+   misconfigured, stop and say so.
 2. Locate each host's session store (e.g., `~/.t3/userdata/statev2.sqlite` or harness session logs).
    Take a consistent SQLite backup with the source database and its directory OS-protected from
    writes, or copy the database and its present sidecars from one atomic filesystem snapshot; query
@@ -78,7 +78,7 @@ unique directory (`RUN=$(mktemp -d /var/tmp/dream-XXXXXX)`), outputting only PRs
    drives the desktop. Save results; fix isolation before scoring on any failure or live `shasum`
    change.
 10. Run paired real post-cutoff corpus fixtures across canary-passing council models plus
-    `claude-haiku-5-5` (subagent tier), scoring observable state (files, diffs, recorder logs,
+    `claude-opus-5-5` and `claude-haiku-5-5`, scoring observable state (files, diffs, recorder logs,
     parsed fields) + explicit guardrails (zero unintended edits, zero unrequested sends, preserved
     required annotations) and blind randomized-order judging for qualitative tasks. Count timeouts
     as failures, record seconds per run, and read raw replies before trusting a metric: a scorer
