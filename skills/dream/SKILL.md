@@ -26,10 +26,10 @@ unique directory (`RUN=$(mktemp -d /var/tmp/dream-XXXXXX)`), outputting only PRs
    writes, or copy the database and its present sidecars from one atomic filesystem snapshot; query
    and integrity-check the copy under `$RUN`. If a host is unreachable or neither method is
    available, report the coverage gap and continue. Resolve unspecified target repos from the
-   sessions (per step 1) and set `last_run` to the newer of the latest completed `dream` thread's
-   start in the session store and the newest open or merged `Dream:` PR's `createdAt` across target
-   repos (merge dates lag runs). When `last_run` exists, filter at query time to threads active
-   after `last_run - 7d` (avoiding full history re-export); otherwise export all history. Export
+   sessions (per step 1). Use the start of each completed `dream` thread in the session stores. For
+   each open or merged `Dream:` PR across target repos, use its `createdAt` only if no completed
+   thread records opening it. Set `last_run` to the latest of these times. If set, filter at query
+   time to threads active after `last_run - 7d`. Otherwise export all available history. Export
    normalized JSONL per top-level thread under `$RUN/corpus/`: host, project, workspace, provider,
    timestamps, each human message, preceding assistant text with its own provider and model (unknown
    if not recorded), and inline review anchor. During export, drop subagent threads and any thread
