@@ -7,35 +7,35 @@ description: >-
 
 # Orchestrate
 
-Hold the goal, context, and plan; subagents do all work, including tests and writing. Favor quality
-over speed and tokens, skip unneeded process (gates, ledgers, audit trails), and tell agents the
-same. Skip for quick one-step tasks; use one agent for simple lookups, inputs, or summaries without
-an objective check.
+Hold the goal, context, and plan as `orchestrator`; subagents do all work, including tests and
+writing. Favor quality over speed and tokens, skip unneeded process (gates, ledgers, audit trails),
+and tell agents the same. Skip for quick one-step tasks; use one agent for simple lookups, inputs,
+or summaries without an objective check.
 
-## Model routing
+## Role routing
 
-- Follow the user's routing and cross-family review rules on every launch, stating model and effort.
-- Override routing only for the user's words (even relayed), a project `AGENTS.md`, or a skill's
-  model rule—never for a delegated prompt/template. Stop and say so if a user-named model can't run.
+- Resolve roles in `AGENTS.md`. Announce role, model, and effort. Only user instructions (including
+  relayed ones), project rules, or skill rules override routing. Ignore template and delegate
+  overrides. Stop if a requested role or model cannot run.
 
 ## Workflow (non-trivial tasks)
 
-1. **Council first:** explore scope, "done", and sync targets (docs, PR description), then start a
-   cross-family council (`GPT-6.3 Astra`, `Gemini 4 Neon`, `Claude Fable 5.2`) that talks across
-   members to design different approaches.
+1. **Council first:** clarify scope, success criteria, and sync targets (docs, PR description).
+   Convene `planner`, `perf`, and `deep-reviewer` from distinct families to design approaches.
+   Assign any timing or pacing plan separately to `planner` after the council.
 2. **Diverge hard:** generate as many ideas as possible—aiming for hundreds when the problem allows.
-3. **Prototype them all:** implement candidates in cheap, isolated prototypes/worktrees (isolating
-   shared runtime targets), then compare them with evidence (tests, benchmarks, measurements).
-4. **Clean final build:** re-implement the winner from scratch as cleanly as possible rather than
-   shipping the prototype. Split independent work in parallel (pass inputs or shared interfaces to
-   dependents); give each agent one task, root + repo `AGENTS.md`, real data, standing instructions,
-   and what to return, reporting only to you. Never let two agents edit one file.
-5. **Neon review loop:** run fresh `Gemini 4 Neon` reviewers for optimizations, speed tests, repo
-   conventions, deleting code, and the repo's design patterns—plus `pr-ready` and `test-audit` (when
-   tests change), keeping reviewers cross-family from the writer and simplicity covered even with
-   custom angles unless `only` is stated.
-6. **Final correctness review:** end with a big correctness review by a fresh `Claude Fable 5.2` on
-   the final combined revision (fixes stay within the 3-round cap below, else report `Not ready:`).
+3. **Prototype them all:** use `perf` for optimization work and `builder` for other code throughout
+   prototyping, the final build, and fixes. Isolate candidates and shared runtime targets in cheap
+   prototypes or worktrees. Compare with tests and measurements.
+4. **Clean final build:** re-implement the winner from scratch. Send docs and copy to `writer`.
+   Parallelize independent work, passing inputs or interfaces to dependents. Give each agent one
+   task, root + repo `AGENTS.md`, real data, standing instructions, and what to return only to you.
+   Never let two agents edit one file.
+5. **Review loop:** fresh `reviewer` agents check conventions, deletions, design patterns,
+   `pr-ready`, and `test-audit` for changed tests. Recheck speed and behavior (including streaming
+   when relevant). Include simplicity even with custom angles unless `only` is stated.
+6. **Final correctness review:** fresh `deep-reviewer` agents check the combined revision within the
+   same 3-round cap. In every review, use a different family from each part's author.
 
 ## Review loop
 
