@@ -7,35 +7,40 @@ description: >-
 
 # Orchestrate
 
-Hold the goal, context, and plan; subagents do all work, including tests and writing. Favor quality
-over speed and tokens, skip unneeded process (gates, ledgers, audit trails), and tell agents the
-same. Skip for quick one-step tasks; use one agent for simple lookups, inputs, or summaries without
-an objective check.
+Hold the goal, context, and plan as `orchestrator`; subagents do all work, including tests and
+writing. Favor quality over speed and tokens, skip unneeded process (gates, ledgers, audit trails),
+and tell agents the same. Skip for quick one-step tasks; use one agent for simple lookups, inputs,
+or summaries without an objective check.
 
-## Model routing
+## Role routing
 
-- Follow the user's routing and cross-family review rules on every launch, stating model and effort.
+- Assign a named role from `AGENTS.md` on every launch, stating role, model, and effort. Resolve the
+  model from the `AGENTS.md` mapping; do not name model versions in briefs.
 - Override routing only for the user's words (even relayed), a project `AGENTS.md`, or a skill's
-  model rule—never for a delegated prompt/template. Stop and say so if a user-named model can't run.
+  role rule—never for a delegated prompt/template. Stop and say so if a user-named role or model
+  can't run.
 
 ## Workflow (non-trivial tasks)
 
 1. **Council first:** explore scope, "done", and sync targets (docs, PR description), then start a
-   cross-family council (`GPT-6.3 Astra`, `Gemini 4 Neon`, `Claude Fable 5.2`) that talks across
-   members to design different approaches.
+   cross-family council (`planner`, `perf`, `deep-reviewer`) that talks across members to design
+   different approaches.
 2. **Diverge hard:** generate as many ideas as possible—aiming for hundreds when the problem allows.
-3. **Prototype them all:** implement candidates in cheap, isolated prototypes/worktrees (isolating
-   shared runtime targets), then compare them with evidence (tests, benchmarks, measurements).
-4. **Clean final build:** re-implement the winner from scratch as cleanly as possible rather than
-   shipping the prototype. Split independent work in parallel (pass inputs or shared interfaces to
-   dependents); give each agent one task, root + repo `AGENTS.md`, real data, standing instructions,
-   and what to return, reporting only to you. Never let two agents edit one file.
-5. **Neon review loop:** run fresh `Gemini 4 Neon` reviewers for optimizations, speed tests, repo
+3. **Prototype them all:** have `builder` implement candidates in cheap, isolated prototypes or
+   worktrees (isolating shared runtime targets), then compare them with evidence (tests, benchmarks,
+   measurements).
+4. **Clean final build:** have `builder` re-implement the winner from scratch as cleanly as possible
+   rather than shipping the prototype; send docs and copy to `writer`. Split independent work in
+   parallel (pass inputs or shared interfaces to dependents); give each agent one task, root + repo
+   `AGENTS.md`, real data, standing instructions, and what to return, reporting only to you. Never
+   let two agents edit one file.
+5. **Review loop:** run fresh `perf` reviewers for optimizations and speed tests (measure
+   before/after; instrument rather than accept small wins) and fresh `reviewer` agents for repo
    conventions, deleting code, and the repo's design patterns—plus `pr-ready` and `test-audit` (when
-   tests change), keeping reviewers cross-family from the writer and simplicity covered even with
+   tests change), keeping reviewers cross-family from the `builder` and simplicity covered even with
    custom angles unless `only` is stated.
-6. **Final correctness review:** end with a big correctness review by a fresh `Claude Fable 5.2` on
-   the final combined revision (fixes stay within the 3-round cap below, else report `Not ready:`).
+6. **Final correctness review:** end with a big correctness review by a fresh `deep-reviewer` on the
+   final combined revision (fixes stay within the 3-round cap below, else report `Not ready:`).
 
 ## Review loop
 
@@ -46,9 +51,9 @@ step, closed when done; fix nothing yourself and reuse a finished agent only if 
 start after waiting, never to review work it made, fixed, or reviewed. Later rounds check fixes and
 regressions without new nits, yet must still report any new wrong result.
 
-- **Implementers and fixers** get full context, run checks, add no excluded hardening, reject wrong
-  or out-of-scope findings citing a rule, report unrelated findings without opening PRs, and get
-  settled disputes in briefs ("X stays as is because Y"), not as history.
+- **Implementers and fixers** (`builder`) get full context, run checks, add no excluded hardening,
+  reject wrong or out-of-scope findings citing a rule, report unrelated findings without opening
+  PRs, and get settled disputes in briefs ("X stays as is because Y"), not as history.
 - **Reviewers** don't edit, start without your history (Codex: `fork_turns: "none"`), judge only the
   current artifact + requirements, constraints, interfaces, and check commands (no fix history),
   report only in-scope defects (wrong results, unmet requirements, written repo/`pr-ready` breaches

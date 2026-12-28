@@ -49,3 +49,6 @@ scope.
 | [orchestrate](skills/orchestrate/SKILL.md)         | Delegate and coordinate complex workflows across subagents.                    |
 | [pr-ready](skills/pr-ready/SKILL.md)               | Self-review full diffs, trim comments/additions, and verify PR readiness.      |
 | [test-audit](skills/test-audit/SKILL.md)           | Gate new tests and audit low-value, implementation-coupled, or duplicate ones. |
+
+Skills that start agents assign named roles (`builder`, `reviewer`, `deep-reviewer`, `perf`,
+`orchestrator`, `planner`, `writer`). Resolve each role to a model from `AGENTS.md`.

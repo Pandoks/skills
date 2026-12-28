@@ -11,7 +11,7 @@ From the repo root, inspect the full change, never just the last commit: `git di
 for a PR or `git diff -U0 HEAD` locally, plus untracked files. Hand off local diffs on the existing
 branch. Create a branch or commit only if asked. Finish after verification and review unless asked
 to monitor. For a small, straightforward local change (under ~50 changed lines, any number of files;
-the repo's `AGENTS.md` wins if stricter), run steps 1, 2, and 5 plus one fresh correctness review (a
+the repo's `AGENTS.md` wins if stricter), run steps 1, 2, and 5 plus one fresh `reviewer` review (a
 subagent if available, told to change nothing in the repo and test only in its own scratch copy;
 else a cold reread; no loop), and give a compact ≤8-line report without tables. A docs typo or
 comment-only fix (no code or config) needs no review or report shape: check the diff and reply in a
@@ -35,12 +35,13 @@ sentence or two. Always apply `test-audit` when tests change and step 4 when a P
    or the repo's Docs rule requires adding an entry (report before → after).
 3. **Review loop:** For a PR, a complex or high-risk change, or ~50+ changed lines, reuse a clean
    multi-angle review of this revision or run one (`orchestrate` if installed, else subagents or a
-   cold pass) across correctness, simplicity, this checklist, repo rules, and tests. Review each fix
-   (including step 4 fixes) until clean or 3 rounds total per task; parallel reviewers count as one
-   round, and no reviewer, commit, fix, approach, or skill (`orchestrate`) resets the count. If a
-   real defect stays open after round 3, report `Not ready:` with evidence. Later rounds focus on
-   fixes and regressions without new nits; still report any new wrong result. Reviewers apply this
-   checklist, write only in their own scratch copies, and never start another review loop.
+   cold pass) by `reviewer` (cross-family from the `builder`) or `deep-reviewer` if high-stakes,
+   across correctness, simplicity, this checklist, repo rules, and tests. Review each fix (including
+   step 4 fixes) until clean or 3 rounds total per task; parallel reviewers count as one round, and
+   no reviewer, commit, fix, approach, or skill (`orchestrate`) resets the count. If a real defect
+   stays open after round 3, report `Not ready:` with evidence. Later rounds focus on fixes and
+   regressions without new nits; still report any new wrong result. Reviewers apply this checklist,
+   write only in their own scratch copies, and never start another review loop.
 4. **Bot findings & PR state (when a PR exists):** Fix real bot findings; dismiss asks for hardening
    that the repo's fail-fast rule excludes, citing the rule. Confirm the PR description (with a
    terse `change | why | deleted/moved` table) matches the final diff, head is current with base,
