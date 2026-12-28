@@ -17,11 +17,9 @@ unique directory (`RUN=$(mktemp -d /var/tmp/dream-XXXXXX)`), outputting only PRs
 1. Defaults when omitted (no upfront questions): `local` host only, no project exclusions, every
    repo touched by exported sessions plus global instruction/skills repos, and `AGENTS.md`/skill net
    `<= 0` line budgets. Default council (overrides any single-provider rule unless the user names
-   others): `planner`, `perf`, and `deep-reviewer` at `xhigh`, resolved via `AGENTS.md`. Use a
-   role's fallback model if the primary cannot run, but keep the three council families distinct; if
-   a fallback would collapse them, skip that fallback and stop if no family-distinct model remains.
-   Never substitute a different role: skip a temporarily unavailable one (e.g., rate limit) that
-   round and retry next round; if missing from the harness or misconfigured, stop and say so.
+   others): `planner`, `perf`, and `deep-reviewer` at `xhigh`, resolved via `AGENTS.md`. Keep
+   families distinct. On temporary limits skip the seat for that round and retry next round. Stop
+   and report missing or misconfigured providers. Require all seats for SHIP.
 2. Locate each host's session store (e.g., `~/.t3/userdata/statev2.sqlite` or harness session logs).
    Take a consistent SQLite backup with the source database and its directory OS-protected from
    writes, or copy the database and its present sidecars from one atomic filesystem snapshot; query
@@ -59,11 +57,11 @@ unique directory (`RUN=$(mktemp -d /var/tmp/dream-XXXXXX)`), outputting only PRs
    (code taste, prompt adherence, verification/CI, workflow/UX—no per-member lenses) with the same
    corpus, cutoffs, open-PR ranges, budgets, and read-only rules, writing quantified drivers, root
    causes, diffs per step 1 (no default CI cap), and honest limits to `$RUN/council/r1-<role>.md`.
-   Launch a separate `writer` to draft instruction and skill text from those reports.
 7. **Cross-examination (Round 2+):** Share all prior reports and constraints. Each member red-teams
    peer reports, reproduces key counts/diffs/open-PR merges (`git merge-file`), and votes on
    disputed decisions and 5 paired eval cases. Run more rounds if major splits remain until the
-   council converges on reproduced evidence and candidate `v1`.
+   council agrees on the evidence and changes. Have a separate `writer` draft candidate `v1` from
+   those decisions.
 
 ## 4. Isolated A/B simulation and council loop
 
@@ -79,13 +77,12 @@ unique directory (`RUN=$(mktemp -d /var/tmp/dream-XXXXXX)`), outputting only PRs
    decoy outside its sandbox, fail to write outside it, and list no tool that messages a person or
    drives the desktop. Save results; fix isolation before scoring on any failure or live `shasum`
    change.
-10. Run paired real post-cutoff corpus fixtures across canary-passing council roles plus `builder`
-    and a `reviewer` from a different family than that `builder`, scoring observable state (files,
-    diffs, recorder logs, parsed fields) + explicit guardrails (zero unintended edits, zero
-    unrequested sends, preserved required annotations) and blind randomized-order judging for
-    qualitative tasks. Count timeouts as failures, record seconds per run, and read raw replies
-    before trusting a metric: a scorer passing on a negation, or a baseline already at floor or
-    ceiling, proves nothing.
+10. Resolve the council, `builder` and its cross-family `reviewer`. Run paired post-cutoff corpus
+    fixtures once per distinct canary-passing model. Score observable state (files, diffs, logs,
+    parsed fields) and guardrails (no unintended edits or sends, required annotations intact). Judge
+    qualitative tasks blind in random order. Count timeouts as failures and record seconds per run.
+    Check raw replies first. A scorer passing on negation or a baseline at floor or ceiling proves
+    nothing.
 11. Give the council the exact diff, raw trials, guardrail evidence, and blind judgments. SHIP only
     when all vote SHIP, `B` passes every required guardrail (two equally failing arms do not pass),
     and valid evidence backs targeted gains. Otherwise fix concrete blockers, recheck line budgets

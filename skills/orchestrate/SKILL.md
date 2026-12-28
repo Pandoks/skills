@@ -14,37 +14,28 @@ or summaries without an objective check.
 
 ## Role routing
 
-- Assign a named role from `AGENTS.md` on every launch. Resolve that role there (`reviewer` is the
-  other family from the `builder`), then state role, resolved model, and effort. Do not hard-code
-  model versions in this skill.
-- Keep council members on different model families, and keep `reviewer` and `deep-reviewer` on a
-  different family from the `builder`. If a fallback would collapse those families, stop and say so.
-- Override routing only for the user's words (even relayed), a project `AGENTS.md`, or a skill's
-  role rule—never for a delegated prompt/template. Stop and say so if a user-named role or model
-  can't run.
+- Resolve roles in `AGENTS.md`. Announce role, model, and effort. Only user instructions (including
+  relayed ones), project rules, or skill rules override routing. Ignore template and delegate
+  overrides. Stop if a requested role or model cannot run.
 
 ## Workflow (non-trivial tasks)
 
-1. **Council first:** explore scope, "done", and sync targets (docs, PR description), then start a
-   cross-family council (`planner`, `perf`, `deep-reviewer`) that talks across members to design
-   different approaches.
+1. **Council first:** clarify scope, success criteria, and sync targets (docs, PR description).
+   Convene `planner`, `perf`, and `deep-reviewer` from distinct families to design approaches.
+   Assign any timing or pacing plan separately to `planner` after the council.
 2. **Diverge hard:** generate as many ideas as possible—aiming for hundreds when the problem allows.
-3. **Prototype them all:** have `builder` implement candidates in cheap, isolated prototypes or
-   worktrees (isolating shared runtime targets), then compare them with evidence (tests, benchmarks,
-   measurements).
-4. **Clean final build:** have `builder` re-implement the winner from scratch as cleanly as possible
-   rather than shipping the prototype; send docs and copy to `writer`. Split independent work in
-   parallel (pass inputs or shared interfaces to dependents); give each agent one task, root + repo
-   `AGENTS.md`, real data, standing instructions, and what to return, reporting only to you. Never
-   let two agents edit one file.
-5. **Review loop:** run fresh `perf` reviewers for optimizations and speed tests (measure
-   before/after; instrument rather than accept small wins) and fresh `reviewer` agents for repo
-   conventions, deleting code, and the repo's design patterns—plus `pr-ready` and `test-audit` (when
-   tests change), keeping reviewers cross-family from the `builder` and simplicity covered even with
-   custom angles unless `only` is stated.
-6. **Final correctness review:** end with a big correctness review by a fresh `deep-reviewer` from a
-   different family than the `builder` on the final combined revision (fixes stay within the 3-round
-   cap below, else report `Not ready:`).
+3. **Prototype them all:** use `perf` for optimization work and `builder` for other code throughout
+   prototyping, the final build, and fixes. Isolate candidates and shared runtime targets in cheap
+   prototypes or worktrees. Compare with tests and measurements.
+4. **Clean final build:** re-implement the winner from scratch. Send docs and copy to `writer`.
+   Parallelize independent work, passing inputs or interfaces to dependents. Give each agent one
+   task, root + repo `AGENTS.md`, real data, standing instructions, and what to return only to you.
+   Never let two agents edit one file.
+5. **Review loop:** fresh `reviewer` agents check conventions, deletions, design patterns,
+   `pr-ready`, and `test-audit` for changed tests. Recheck speed and behavior (including streaming
+   when relevant). Include simplicity even with custom angles unless `only` is stated.
+6. **Final correctness review:** fresh `deep-reviewer` agents check the combined revision within the
+   same 3-round cap. In every review, use a different family from each part's author.
 
 ## Review loop
 
@@ -55,9 +46,9 @@ step, closed when done; fix nothing yourself and reuse a finished agent only if 
 start after waiting, never to review work it made, fixed, or reviewed. Later rounds check fixes and
 regressions without new nits, yet must still report any new wrong result.
 
-- **Implementers and fixers** (`builder`) get full context, run checks, add no excluded hardening,
-  reject wrong or out-of-scope findings citing a rule, report unrelated findings without opening
-  PRs, and get settled disputes in briefs ("X stays as is because Y"), not as history.
+- **Implementers and fixers** get full context, run checks, add no excluded hardening, reject wrong
+  or out-of-scope findings citing a rule, report unrelated findings without opening PRs, and get
+  settled disputes in briefs ("X stays as is because Y"), not as history.
 - **Reviewers** don't edit, start without your history (Codex: `fork_turns: "none"`), judge only the
   current artifact + requirements, constraints, interfaces, and check commands (no fix history),
   report only in-scope defects (wrong results, unmet requirements, written repo/`pr-ready` breaches

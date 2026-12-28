@@ -40,10 +40,10 @@ independently guard a public API, protocol, config, migration, security, or stor
 
 ## Audit & validation
 
-1. Run audits as `reviewer` from a different family than whoever wrote the tests. Before deleting
-   any existing test, read the production owner, callers, sibling tests, and CI routing; record its
-   exact location, what failure it detects, non-test callers of its seam, and what stronger proof
-   remains. A failing test may be catching a real bug: reproduce it and fix the owner; never delete
-   a test because it fails. Delete unlocked dead helpers/seams in the same change.
+1. Use a read-only `reviewer` from a different family than the test author when known. Before
+   recommending deletion, read the owner, callers, sibling tests, and CI routing. Record the exact
+   location, failure caught, non-test callers of the seam, and stronger proof remaining. Have
+   `builder` reproduce failures, fix real bugs, and remove dead helpers and seams with deleted
+   tests. Never delete a test because it fails.
 2. Validate using the owning repo's `AGENTS.md` format, lint, type, and test commands — including
    exercising the real changed entry point, not only mocked unit tests.
