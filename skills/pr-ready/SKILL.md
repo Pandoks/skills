@@ -35,12 +35,13 @@ tests change and step 4 when a PR exists.
    or the repo's Docs rule requires adding an entry (report before → after).
 3. **Review loop:** For PRs, complex or high-risk work, or ~50+ changed lines, reuse a clean
    multi-angle review of this revision or run one (`orchestrate`, else subagents or a disclosed cold
-   pass). Use `reviewer`, or `deep-reviewer` for high stakes, from a different family than each
-   author. Cover correctness, simplicity, this checklist, repo rules, and tests. Review fixes
-   (including step 4) until clean or 3 rounds total. Parallel reviews count as one round. Nothing
-   resets the cap. After round 3 report remaining defects as `Not ready:` with evidence. Later
-   rounds check fixes and regressions without new nits but still flag new wrong results. Reviewers
-   apply this checklist, write only in scratch copies, and never start another review loop.
+   pass). Before a PR or merge, use `reviewer`, or `deep-reviewer` for high stakes, from a different
+   family than each author. Cover correctness, simplicity, this checklist, repo rules, and tests.
+   Review fixes (including step 4) until clean or 3 rounds total. Parallel reviews count as one
+   round. Nothing resets the cap. After round 3 report remaining defects as `Not ready:` with
+   evidence. Later rounds check fixes and regressions without new nits but still flag new wrong
+   results. Reviewers apply this checklist, write only in scratch copies, and never start another
+   review loop.
 4. **Bot findings & PR state (when a PR exists):** Fix real bot findings; dismiss asks for hardening
    that the repo's fail-fast rule excludes, citing the rule. Confirm the PR description (with a
    terse `change | why | deleted/moved` table) matches the final diff, head is current with base,
