@@ -11,11 +11,12 @@ From the repo root, inspect the full change, never just the last commit: `git di
 for a PR or `git diff -U0 HEAD` locally, plus untracked files. Hand off local diffs on the existing
 branch. Create a branch or commit only if asked. Finish after verification and review unless asked
 to monitor. For a small, straightforward local change (under ~50 changed lines, any number of files;
-the repo's `AGENTS.md` wins if stricter), run steps 1, 2, and 5 plus one fresh `reviewer` review (a
-subagent if available, told to change nothing in the repo and test only in its own scratch copy;
-else a cold reread; no loop), and give a compact ≤8-line report without tables. A docs typo or
-comment-only fix (no code or config) needs no review or report shape: check the diff and reply in a
-sentence or two. Always apply `test-audit` when tests change and step 4 when a PR exists.
+the repo's `AGENTS.md` wins if stricter), run steps 1, 2, and 5 plus one fresh `reviewer` review
+from a different family than the `builder` (a subagent if available, told to change nothing in the
+repo and test only in its own scratch copy; else a cold reread; no loop), and give a compact ≤8-line
+report without tables. A docs typo or comment-only fix (no code or config) needs no review or report
+shape: check the diff and reply in a sentence or two. Always apply `test-audit` when tests change
+and step 4 when a PR exists.
 
 ## Checklist
 

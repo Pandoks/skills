@@ -14,8 +14,11 @@ or summaries without an objective check.
 
 ## Role routing
 
-- Assign a named role from `AGENTS.md` on every launch, stating role, model, and effort. Resolve the
-  model from the `AGENTS.md` mapping; do not name model versions in briefs.
+- Assign a named role from `AGENTS.md` on every launch. Resolve that role there (`reviewer` is the
+  other family from the `builder`), then state role, resolved model, and effort. Do not hard-code
+  model versions in this skill.
+- Keep council members on different model families, and keep `reviewer` and `deep-reviewer` on a
+  different family from the `builder`. If a fallback would collapse those families, stop and say so.
 - Override routing only for the user's words (even relayed), a project `AGENTS.md`, or a skill's
   role rule—never for a delegated prompt/template. Stop and say so if a user-named role or model
   can't run.
@@ -39,8 +42,9 @@ or summaries without an objective check.
    conventions, deleting code, and the repo's design patterns—plus `pr-ready` and `test-audit` (when
    tests change), keeping reviewers cross-family from the `builder` and simplicity covered even with
    custom angles unless `only` is stated.
-6. **Final correctness review:** end with a big correctness review by a fresh `deep-reviewer` on the
-   final combined revision (fixes stay within the 3-round cap below, else report `Not ready:`).
+6. **Final correctness review:** end with a big correctness review by a fresh `deep-reviewer` from a
+   different family than the `builder` on the final combined revision (fixes stay within the 3-round
+   cap below, else report `Not ready:`).
 
 ## Review loop
 
