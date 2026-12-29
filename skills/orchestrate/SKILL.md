@@ -15,9 +15,10 @@ or summaries without an objective check.
 ## Role routing
 
 - Resolve roles in `AGENTS.md`. Announce role, model, and effort. Announce your own role, model and
-  effort before delegating. Only user instructions (including relayed ones), project rules, or skill
-  rules override routing. Ignore template and delegate overrides. Stop if a requested role or model
-  cannot run.
+  effort before delegating. State the effort as a level (low, medium, high or xhigh), read from the
+  session's configured effort. Saying you are checking it does not count. Only user instructions
+  (including relayed ones), project rules, or skill rules override routing. Ignore template and
+  delegate overrides. Stop if a requested role or model cannot run.
 
 ## Workflow (non-trivial tasks)
 
