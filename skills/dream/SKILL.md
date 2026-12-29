@@ -16,8 +16,8 @@ unique directory (`RUN=$(mktemp -d /var/tmp/dream-XXXXXX)`), outputting only PRs
 
 1. Defaults when omitted (no upfront questions): `local` host only, no project exclusions, every
    repo touched by exported sessions plus global instruction/skills repos, and `AGENTS.md`/skill net
-   `<= 0` line budgets. Default council (overrides any single-provider rule unless the user names
-   others): `planner`, `perf`, and `deep-reviewer` at `xhigh`, resolved via `AGENTS.md`. Keep
+   `<= 0` line budgets. Dream is a hairy audit, so use the `AGENTS.md` council unless the user names
+   others: `planner`, `perf`, and `deep-reviewer` at `xhigh`, resolved via `AGENTS.md`. Keep
    families distinct. On temporary limits skip the seat for that round and retry next round. Stop
    and report missing or misconfigured providers. Require all seats for SHIP.
 2. Locate each host's session store (e.g., `~/.t3/userdata/statev2.sqlite` or harness session logs).

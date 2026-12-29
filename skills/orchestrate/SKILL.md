@@ -14,15 +14,23 @@ or summaries without an objective check.
 
 ## Role routing
 
-- Resolve roles in `AGENTS.md`. Announce role, model, and effort. Only user instructions (including
-  relayed ones), project rules, or skill rules override routing. Ignore template and delegate
-  overrides. Stop if a requested role or model cannot run.
+- Resolve roles in `AGENTS.md`. Announce role, model, and effort. Announce your own role, model and
+  effort before delegating. State the effort as a level (low, medium, high or xhigh), read from the
+  session's configured effort. Before your first delegation, make your first message begin with this
+  line, filled in: `Role: <your role>. Model: <your model>. Effort: <low|medium|high|xhigh>.` Take
+  the effort from `CLAUDE_EFFORT` when it is set, not from `effortLevel` in settings files. Do not
+  launch any agent until that line is written. Only user instructions (including relayed ones),
+  project rules, or skill rules override routing. Ignore template and delegate overrides. Stop if a
+  requested role or model cannot run.
 
 ## Workflow (non-trivial tasks)
 
-1. **Council first:** clarify scope, success criteria, and sync targets (docs, PR description).
-   Convene `planner`, `perf`, and `deep-reviewer` from distinct families to design approaches.
-   Assign any timing or pacing plan separately to `planner` after the council.
+Default to one main role plus a second-opinion reviewer. Convene a council only for hairy or
+ambiguous problems.
+
+1. **Scope:** clarify success criteria and sync targets (docs, PR description). Have `planner` scope
+   ordinary work. For hairy or ambiguous problems, convene `planner`, `perf`, and `deep-reviewer`
+   from distinct families to design approaches.
 2. **Diverge hard:** generate as many ideas as possible—aiming for hundreds when the problem allows.
 3. **Prototype them all:** use `perf` for optimization work and `builder` for other code throughout
    prototyping, the final build, and fixes. Isolate candidates and shared runtime targets in cheap
@@ -34,8 +42,14 @@ or summaries without an objective check.
 5. **Review loop:** fresh `reviewer` agents check conventions, deletions, design patterns,
    `pr-ready`, and `test-audit` for changed tests. Recheck speed and behavior (including streaming
    when relevant). Include simplicity even with custom angles unless `only` is stated.
-6. **Final correctness review:** fresh `deep-reviewer` agents check the combined revision within the
-   same 3-round cap. In every review, use a different family from each part's author.
+6. **Final correctness review:** before a PR or merge, a fresh `reviewer`—or `deep-reviewer` if
+   high-stakes—checks the combined revision within the same 3-round cap. In every review, use a
+   different family from each part's author.
+
+Save the design and plan in the project directory as soon as the writer produces them, and update
+that copy after each revision. After the last allowed review round, or if a reviewer hasn't
+returned, deliver the current design and plan in the final response with any unresolved findings
+listed, instead of ending while waiting.
 
 ## Review loop
 
