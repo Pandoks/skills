@@ -14,9 +14,10 @@ or summaries without an objective check.
 
 ## Role routing
 
-- Resolve roles in `AGENTS.md`. Announce role, model, and effort. Only user instructions (including
-  relayed ones), project rules, or skill rules override routing. Ignore template and delegate
-  overrides. Stop if a requested role or model cannot run.
+- Resolve roles in `AGENTS.md`. Announce role, model, and effort. Announce your own role, model and
+  effort before delegating. Only user instructions (including relayed ones), project rules, or skill
+  rules override routing. Ignore template and delegate overrides. Stop if a requested role or model
+  cannot run.
 
 ## Workflow (non-trivial tasks)
 
@@ -40,6 +41,11 @@ ambiguous problems.
 6. **Final correctness review:** before a PR or merge, a fresh `reviewer`—or `deep-reviewer` if
    high-stakes—checks the combined revision within the same 3-round cap. In every review, use a
    different family from each part's author.
+
+Save the design and plan in the project directory as soon as the writer produces them, and update
+that copy after each revision. After the last allowed review round, or if a reviewer hasn't
+returned, deliver the current design and plan in the final response with any unresolved findings
+listed, instead of ending while waiting.
 
 ## Review loop
 
